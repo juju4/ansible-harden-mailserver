@@ -12,6 +12,14 @@
       )
     )
 
+- name: RedHat - Ensure spool dir
+  ansible.builtin.file:
+    path: /var/spool/postfix
+    state: directory
+    mode: '0700'
+  when:
+    - ansible_facts['os_family'] == "RedHat"
+
 - name: Rebuild aliases
   ansible.builtin.command:  # noqa no-changed-when
     cmd: newaliases

@@ -10,4 +10,5 @@
   with_items: "{{ hardenmail_aliases }}"
   become: yes
   notify:
+    - RedHat - Ensure spool dir
     - Rebuild aliases
